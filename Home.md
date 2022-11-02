@@ -8,7 +8,7 @@ Welcome to the wiki pages for Minecraft HTTP Interface Mod. It is currently a pr
 
 And this other repository:
 
-[Python client repository]((https://github.com/avdstaaij/gdpc). 
+[Python client repository](https://github.com/avdstaaij/gdpc). 
 
 As well as the corresponding guide:
 
