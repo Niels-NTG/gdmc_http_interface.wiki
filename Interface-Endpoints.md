@@ -231,7 +231,7 @@ The area will not be saved when you close the world. If no area was specified si
 
 ### Get Minecraft version
 
-`GET http://localhost:9000/info`
+`GET http://localhost:9000/version`
 
 Returns the version of Minecraft, eg. "1.19.2".
 
