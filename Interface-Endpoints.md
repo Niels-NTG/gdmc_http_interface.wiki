@@ -229,5 +229,11 @@ The return value will be in json format, and contain the coordinates for two pos
 
 The area will not be saved when you close the world. If no area was specified since the world was loaded, the request will return a 404 error.
 
+### Get Minecraft version
+
+`GET http://localhost:9000/info`
+
+Returns the version of Minecraft, eg. "1.19.2".
+
 ## Working with the interface
 Since the interface this mod provides uses HTTP, any program or language that has a component capable of doing HTTP requests can be a client. [GDPC](https://github.com/avdstaaij/gdpc) is a Python solution specifically designed for the purpose of generative design in Minecraft and is recommended to beginners, but you can write your own client in any programming language you like. You can find an example on how to provide access to the interface endpoints in your own client [here](https://github.com/avdstaaij/gdpc/blob/master/gdpc/direct_interface.py). For debugging and experimenting without writing your own program an API exploration tool such as [Insomnia](https://insomnia.rest/) or [Postman](https://www.postman.com/) is recommended.
