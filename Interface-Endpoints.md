@@ -109,7 +109,7 @@ More info on the block state syntax can be found [on the Minecraft wiki](https:/
 
 Requests to this endpoint return a `1` if the block has been placed successfully and a `0` if a block of the same material and block state already exist at that location.
 
-#### Setting blocks in bulk
+### Setting blocks in bulk
 
 `PUT http://localhost:9000/blocks?x=<int>&y=<int>&z=<int>`
 
