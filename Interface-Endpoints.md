@@ -1,6 +1,4 @@
-## Features / HTTP Endpoints
-
-### Send commands to the server
+## Send commands to the server
 
 `POST http://localhost:9000/command`
 
@@ -43,7 +41,9 @@ No blocks were filled
 
 For a list of all commands and their return values consult the [Minecraft commands documentation](https://minecraft.fandom.com/wiki/Commands#List_and_summary_of_commands).
 
-### Read a block
+Optionally you can add the `dimension` parameter to the URL to set the context commands to be executed in as a specific dimension such as [The Nether](https://minecraft.fandom.com/wiki/The_Nether) or [The End](https://minecraft.fandom.com/wiki/The_End). Unless modded otherwise, Minecraft has the following dimensions: `overworld`, `the_nether`, `the_end`. If omitted, it defaults to the overworld. For example `POST http://localhost:9000/command?dimension=nether` executes commands in the context of The Nether dimension.
+
+## Read a block
 
 `GET http://localhost:9000/blocks?x=<int>&y=<int>&z=<int>`
 
@@ -79,7 +79,9 @@ The above example return value would look like this in JSON:
 }
 ```
 
-### Set a block
+To get blocks in a dimension other than the overworld, you can use the `dimension` query parameter to specify a dimension of the world. For example `GET http://localhost:9000/blocks?x=-354&y=48&z=1023&dimension=nether` gets the block at the given position in The Nether.
+
+## Set a block
 
 `PUT http://localhost:9000/blocks?x=<int>&y=<int>&z=<int>`
 
@@ -138,7 +140,11 @@ The /blocks endpoint can also contain multiple lines, with each line correspondi
 
 It is completely feasible to send hundreds of blocks at once with this endpoint. Minecraft will then place them as quickly as possible and return the request once it has placed all the blocks.
 
-#### Controlling block update behavior
+Also note that it's possible to place blocks at locations that haven't been visited by the player yet. The mod will automatically generate the world if a position is requested that wasn't generated yet, even across different dimensions such as The Nether.
+
+To set blocks in a dimension other than the overworld, you can use the `dimension` query parameter to specify a dimension of the world. For example `PUT http://localhost:9000/blocks?dimension=nether` puts the block at the given position in The Nether.
+
+### Controlling block update behavior
 
 In Minecraft destroying or placing a block will cause a 'block update'. A block update tells neighboring blocks to react to the change. An example would be for water to flow in to the newly created space, a torch to pop off after the block it was on has been destroyed or a fence to connect to a newly placed fence post.
 
@@ -185,7 +191,7 @@ doBlockUpdates=True,  spawnDrops=False -> 0100011    (default behavior)
 doBlockUpdates=True,  spawnDrops=True  -> 0000011
 ```
 
-### Get chunk data
+## Get chunk data
 
 `GET http://localhost:9000/chunks?x=<int>&z=<int>&dx=<int>&dz=<int>`
 
@@ -213,7 +219,11 @@ This human readable representation of NBT is defined by Minecraft and used in di
 
 The layout of the chunk save data is not completely trivial to process. An example on how to read this data and extract block and heightmap information you can take a look at [this python script](https://github.com/avdstaaij/gdpc/blob/master/gdpc/worldLoader.py).
 
-### Get the build area
+Note that you can also request chunks from areas of the world that haven't been visited by the player. When requesting a chunk at such a position, this mod will automatically generate that part of the world before returning the chunk data.
+
+To get chunks in a dimension other than the overworld, you can use the `dimension` query parameter to specify a dimension of the world. For example, `GET http://localhost:9000/chunks?x=0&z=0&dx=2&dz=2&dimension=nether` gets the chunks at the given position in The Nether.
+
+## Get the build area
 
 `GET http://localhost:9000/buildarea`
 
@@ -227,9 +237,7 @@ The return value will be in json format, and contain the coordinates for two pos
 {"xFrom":0,"yFrom":0,"zFrom":0,"xTo":256,"yTo":256,"zTo":256}
 ```
 
-The area will not be saved when you close the world. If no area was specified since the world was loaded, the request will return a 404 error.
-
-### Get Minecraft version
+## Get Minecraft version
 
 `GET http://localhost:9000/version`
 
