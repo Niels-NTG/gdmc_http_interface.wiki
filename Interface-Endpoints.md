@@ -221,7 +221,6 @@ Parameters:
   - `dx`: number of blocks to get on the x-axis from point `x`
   - `dy`: number of blocks to get on the y-axis from point `y`
   - `dz`: number of blocks to get on the z-axis from point `z`
-response
   - `dimension`: get biomes from locations in specific dimension instead of the overworld
 
 Very similar in to the endpoint to get blocks, this endpoint returns biomes instead.
@@ -231,12 +230,12 @@ For example, `GET http://localhost:9000/biomes?x=61&y=63&z=62` returns `61 63 62
 By setting the 'Accept' header of your http request to `application/json`, it will return a json-array instead:
 ```json
 [
-	{
-		"id": "minecraft:beach",
-		"x": 61,
-		"y": 63,
-		"z": 62
-	}
+    {
+        "id": "minecraft:beach",
+	"x": 61,
+	"y": 63,
+	"z": 62
+    }
 ]
 ```
 
