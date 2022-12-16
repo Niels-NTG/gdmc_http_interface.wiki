@@ -46,6 +46,18 @@ Optionally you can add the `dimension` parameter to the URL to set the context c
 ## Read a block
 
 `GET http://localhost:9000/blocks?x=<int>&y=<int>&z=<int>`
+Parameters:
+- Required:
+  - `x`: x coordinate
+  - `y`: y coordinate
+  - `z`: z coordinate
+- Optional:
+  - `dx`: number of blocks to get on the x-axis from point `x`
+  - `dy`: number of blocks to get on the y-axis from point `y`
+  - `dz`: number of blocks to get on the z-axis from point `z`
+  - `includeState`: if set as `true`, include [block state](https://minecraft.fandom.com/wiki/Block_states) in the response
+  - `includeData`: if set as `true`, include [block entity data](https://minecraft.fandom.com/wiki/Chunk_format#Block_entity_format) in the response
+  - `dimension`: get block from specific dimension instead of the overworld
 
 This returns the namespaced id of the block at position x, y, z. 
 
@@ -55,7 +67,7 @@ for example
 
 could return:
  
-`minecraft:stone`
+`-354 48 1023 minecraft:stone`
 
 if you set the `includeState` query parameter to true, like this
 
@@ -63,20 +75,25 @@ if you set the `includeState` query parameter to true, like this
 
 you will get block state information, which could for example look like this:
 
-`minecraft:furnace[facing=east,lit=false]`
+`-354 48 1023 minecraft:furnace[facing=east,lit=false]`
 
 You can also set the 'Accept' header of your http request to `application/json`. This will return the data in JSON format, which many languages handle well out of the box.
 
 The above example return value would look like this in JSON:
 
 ```json
-{
-    "id": "minecraft:furnace",
-    "state": {
-        "facing": "east",
-        "lit": "false"
+[
+    {
+        "id": "minecraft:furnace",
+        "state": {
+            "facing": "east",
+            "lit": "false"
+        },
+        "x": -354,
+        "y": 48,
+        "z": 1023
     }
-}
+]
 ```
 
 To get blocks in a dimension other than the overworld, you can use the `dimension` query parameter to specify a dimension of the world. For example `GET http://localhost:9000/blocks?x=-354&y=48&z=1023&dimension=nether` gets the block at the given position in The Nether.
@@ -99,13 +116,14 @@ request body:
 Sets a block in the Minecraft world, similar to the /setblock command. 
 
 The x, y, z parameters specify the block location. 
-The request body specifies the block using Minecraft's <block> argument syntax, it also supports block states:
+The request body specifies the block using Minecraft's <block> argument syntax, it also supports [block states](https://minecraft.fandom.com/wiki/Block_states):
 
 `minecraft:furnace[facing=north]`
 
-Specifying additional nbt data (like inventory contents) is not supported at the moment. For now, you can use the /command endpoint with Minecraft's /setblock or /data command instead.
-
-More info on the block state syntax can be found [on the Minecraft wiki](https://minecraft.fandom.com/wiki/Block_states)
+as well as [block entity data](https://minecraft.fandom.com/wiki/Chunk_format#Block_entity_format):
+```
+minecraft:chest[facing=north,type=single]{'Items': [{'id': 'minecraft:dirt', 'Count': 1, 'Slot': 0}, {'id': 'minecraft:acacia_door', 'Count': 13, 'Slot': 1}, {'id': 'minecraft:iron_bars', 'Count': 64, 'Slot': 2}, {'id': 'minecraft:lantern', 'Count': 3, 'Slot': 14}, {'id': 'minecraft:spruce_fence', 'Count': 1, 'Slot': 26}]}
+```
 
 Requests to this endpoint return a `1` if the block has been placed successfully and a `0` if a block of the same material and block state already exist at that location.
 
