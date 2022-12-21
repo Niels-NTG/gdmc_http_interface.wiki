@@ -291,5 +291,46 @@ The return value will be in json format, and contain the coordinates for two pos
 
 Returns the version of Minecraft, eg. "1.19.2".
 
+## Place NBT structure files
+
+`POST http://localhost:9000/structure?x=<int>&y=<int>&z=<int>`
+
+Parameters:
+- Required:
+  - `x`: x coordinate
+  - `y`: y coordinate
+  - `z`: z coordinate
+- Optional:
+  - `mirror`:
+    - If set to `x`, it mirrors the front with the back of the structure
+    - If set to `y`, it mirrors the left with the right of the structure
+  - `rotation`
+    - If set to `0`: apply no rotation
+    - If set to `1`: rotate structure 90º clockwise
+    - if set to `2`: rotate structure 180º
+    - if set to `3`: rotate structure 90º counter-clockwise
+  - `pivotx`: relative x coordinate to use as pivot for rotation
+  - `pivoty`: relative y coordinate to use as pivot for rotation
+  - `pivotz`: relative z coordinate to use as pivot for rotation
+  - `entities`: if true, also place all entities (mobs, villagers, etc.) saved with the file
+  - `dimension`: get block from specific dimension instead of the overworld
+
+## Get NBT structure files
+
+`GET http://localhost:9000/structure?x=<int>&y=<int>&z=<int>&dx=<int>&dy=<int>&dz=<int>`
+
+Parameters:
+- Required:
+  - `x`: x coordinate
+  - `y`: y coordinate
+  - `z`: z coordinate
+  - `dx`: number of blocks to get on the x-axis from point `x`
+  - `dy`: number of blocks to get on the y-axis from point `y`
+  - `dz`: number of blocks to get on the z-axis from point `z`
+- Optional:
+  - `entities`: if true, also save all entities (mobs, villagers, etc.) in the resulting NBT file
+  - `dimension`: get block from specific dimension instead of the overworld
+
+
 ## Working with the interface
 Since the interface this mod provides uses HTTP, any program or language that has a component capable of doing HTTP requests can be a client. [GDPC](https://github.com/avdstaaij/gdpc) is a Python solution specifically designed for the purpose of generative design in Minecraft and is recommended to beginners, but you can write your own client in any programming language you like. You can find an example on how to provide access to the interface endpoints in your own client [here](https://github.com/avdstaaij/gdpc/blob/master/gdpc/direct_interface.py). For debugging and experimenting without writing your own program an API exploration tool such as [Insomnia](https://insomnia.rest/) or [Postman](https://www.postman.com/) is recommended.
