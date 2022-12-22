@@ -304,7 +304,7 @@ Parameters:
   - `mirror`:
     - If set to `x`, it mirrors the front with the back of the structure
     - If set to `y`, it mirrors the left with the right of the structure
-  - `rotation`
+  - `rotate`
     - If set to `0`: apply no rotation
     - If set to `1`: rotate structure 90º clockwise
     - if set to `2`: rotate structure 180º
