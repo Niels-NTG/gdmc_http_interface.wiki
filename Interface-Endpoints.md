@@ -255,13 +255,12 @@ The query parameters `dx` and `dz` specify how many chunks to get. So `dx=3` and
 
 The chunks within the returned nbt structure are arranged in z, x order, so the chunk at position (x, z) is in the array at position (x + z * dx).
 
-If you set the 'Accept' header of your request to "application/octet-stream" you will get raw binary data. This is what you probably want if you are using an NBT parsing library.
-
-If the Accept header is anything else, you will get a human readable representation, which looks like this:
+By default, the request will return raw binary data. This is what you probably want if you are using an NBT parsing library. If the Accept header is set to `text/plain`, you will get a human readable representation, which looks like this:
 
 ```
 {Chunks:[{Level:{Status:"full",zPos:0,LastUpdate:6560L,Biomes:[I;3,3,3,3,7,7 ...
 ```
+Likewise, setting this header to `application/json` will return chunk information in a JSON format.
 
 This human readable representation of NBT is defined by Minecraft and used in different places, for example when using NBT data in commands. 
 
